@@ -127,6 +127,24 @@
   .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
   .grid-tight { gap: 24px; }
 
+  /* ---------- project screenshots behind the page ---------- */
+  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .backdrop-rows {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: -140px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transform: rotate(-6deg);
+  }
+  /* sections are slightly see-through; --veil sets how faint the screenshots are */
+  .section, .contact { --veil: 0.95; --tint: 7 7 15; background: rgb(var(--tint) / var(--veil)); }
+  .section-projects, .section-education, .about { --tint: 12 12 28; }
+  .section-work { --tint: 26 16 9; }
+  .section-events { --tint: 8 26 23; }
+
   /* ---------- navigation ---------- */
   .nav {
     position: sticky;
@@ -187,6 +205,7 @@
     position: relative;
     overflow: hidden;
     min-height: 720px;
+    background: var(--bg);
     display: flex;
     align-items: center;
   }
@@ -275,8 +294,6 @@
   }
 
   /* ---------- projects ---------- */
-  .section-projects { background: var(--bg-alt); }
-
   .feature {
     display: grid;
     gap: 40px;
@@ -367,7 +384,6 @@
   .skill { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-top: 3px solid var(--accent); }
   .skill h3 { font-size: 21px; }
 
-  .section-education { background: var(--bg-alt); }
   .university { padding: 44px; gap: 24px; }
   .university h3 { font-size: 36px; }
   .university-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -416,7 +432,6 @@
   .job-photo { width: 100%; height: 300px; object-fit: cover; border-radius: 18px; }
 
   /* ---------- work ---------- */
-  .section-work { background: #1a1009; }
   .section-work .muted { color: #e0cdbd; }
   .roof {
     display: grid;
@@ -448,7 +463,6 @@
   .brand h3 { font-size: 28px; }
 
   /* ---------- events ---------- */
-  .section-events { background: #081a17; }
   .screening {
     display: grid;
     gap: 40px;
@@ -487,7 +501,6 @@
   .list > div p:last-child { color: #b5d9cf; font-size: 15px; }
 
   /* ---------- about and contact ---------- */
-  .about { background: var(--bg-alt); }
   .about > .wrap { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 56px; align-items: center; }
   .about img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; }
   .about .wrap > div { display: flex; flex-direction: column; gap: 20px; }

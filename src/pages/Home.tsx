@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import Backdrop from '@/components/Backdrop'
 import Nav from '@/components/Nav'
 import Controls from '@/components/Controls'
 import Hero from '@/components/sections/Hero'
@@ -23,6 +24,7 @@ export default function Home() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <Backdrop />
       <Nav />
       <main id="main" tabIndex={-1}>
         <Hero />
