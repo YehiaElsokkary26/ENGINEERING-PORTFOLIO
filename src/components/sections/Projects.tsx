@@ -1,69 +1,79 @@
-import { projects } from '@/data/projects'
-import ProjectCard from '@/components/ui/ProjectCard'
+import { featured, hardware, projects } from '@/data/content'
+import type { Project } from '@/data/content'
+import { accent } from '@/components/accent'
+import { Block, Chips, Photo, Section, Shot } from '@/components/ui'
+import { HrArt, JackarooArt } from '@/components/Art'
 
-const IN_PROGRESS = [
-  { label: 'Arduino IoT', hint: 'Embedded Systems' },
-  { label: 'Mobile App', hint: 'React Native' },
-]
+function ProjectCard({ project }: { project: Project }) {
+  const { title, when, color, what, didLabel = 'What I did', did, tech, picture, art, link } = project
+  return (
+    <article className="card project lift rise" style={accent(color)}>
+      {picture && <Shot picture={picture} />}
+      {art === 'jackaroo' && <JackarooArt />}
+      {art === 'hr' && <HrArt />}
+      <div className="project-body">
+        <div className="project-head">
+          <h3>{title}</h3>
+          <span>{when}</span>
+        </div>
+        <p className="lead">{what}</p>
+        <Block title={didLabel}>{did}</Block>
+        <Chips items={tech} />
+        {link && (
+          <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.label} →
+          </a>
+        )}
+      </div>
+    </article>
+  )
+}
 
 export default function Projects() {
   return (
-    <section
+    <Section
       id="projects"
-      className="section-padding"
-      style={{ background: 'var(--bg-void)' }}
+      number="01 · PROJECTS"
+      title="Things I've built"
+      intro="Web apps, hardware, a processor simulator, a game and databases, from university work and my own ideas."
+      color="#7c93ff"
     >
-      <div className="container-wide">
-        <div className="mb-16">
-          <p className="section-tag mb-4">Selected Work</p>
-          <h2
-            className="text-3xl md:text-5xl font-bold tracking-tight mb-3"
-            style={{ fontFamily: 'var(--font-display)', color: 'var(--text-primary)' }}
-          >
-            Projects that defy the obvious.
-          </h2>
-          <p className="text-base" style={{ color: 'var(--text-muted)' }}>
-            A selection of real projects — built, shipped, and learned from.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-
-          {/* In-progress strip */}
-          <div
-            className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-6"
-            style={{ borderTop: '1px solid var(--border)' }}
-          >
-            <span
-              className="text-xs uppercase tracking-[0.2em]"
-              style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}
-            >
-              In progress
-            </span>
-            {IN_PROGRESS.map(({ label, hint }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs"
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  background: 'rgba(79,110,247,0.06)',
-                  border: '1px solid rgba(79,110,247,0.15)',
-                }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full flex-shrink-0 animate-pulse-glow"
-                  style={{ background: 'var(--glow-primary)' }}
-                />
-                <span style={{ color: 'var(--text-primary)' }}>{label}</span>
-                <span style={{ color: 'var(--text-muted)' }}>· {hint}</span>
-              </span>
-            ))}
+      <article className="feature feature-main rise">
+        <Shot picture={featured.picture} />
+        <div className="feature-text">
+          <p className="label">{featured.label}</p>
+          <h3>{featured.title}</h3>
+          <p className="lead">{featured.summary}</p>
+          <Block title="The hard part">{featured.hard}</Block>
+          <Block title="How I built it">{featured.how}</Block>
+          <Chips items={featured.tech} />
+          <div className="actions">
+            <a className="button button-light" href={featured.live} target="_blank" rel="noopener noreferrer">
+              Open the app
+            </a>
           </div>
         </div>
+      </article>
+
+      <article className="feature feature-hardware rise">
+        <div className="feature-text">
+          <p className="label">{hardware.label}</p>
+          <h3>{hardware.title}</h3>
+          <p className="lead">{hardware.summary}</p>
+          <Block title="How it works">{hardware.how}</Block>
+          <Chips items={hardware.tech} />
+        </div>
+        <div className="hardware-photos">
+          <Photo className="bob-slow" picture={hardware.glove} />
+          <Photo picture={hardware.car} />
+        </div>
+      </article>
+
+      <div className="grid-2">
+        {projects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
       </div>
-    </section>
+    </Section>
   )
 }

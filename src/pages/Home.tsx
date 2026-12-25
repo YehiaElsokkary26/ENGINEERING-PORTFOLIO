@@ -1,28 +1,36 @@
-import PageWrapper from '@/components/layout/PageWrapper'
-import Footer from '@/components/layout/Footer'
+import { useEffect } from 'react'
+import Nav from '@/components/Nav'
 import Hero from '@/components/sections/Hero'
 import Projects from '@/components/sections/Projects'
-import Experience from '@/components/sections/Experience'
 import Skills from '@/components/sections/Skills'
-import About from '@/components/sections/About'
 import Education from '@/components/sections/Education'
-import Extracurricular from '@/components/sections/Extracurricular'
+import Internships from '@/components/sections/Internships'
+import Work from '@/components/sections/Work'
+import Events from '@/components/sections/Events'
+import About from '@/components/sections/About'
 import Contact from '@/components/sections/Contact'
 
 export default function Home() {
+  // a shared link such as /#events arrives before the section exists
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
-    <PageWrapper>
+    <>
+      <Nav />
       <main>
         <Hero />
         <Projects />
-        <Experience />
         <Skills />
-        <About />
         <Education />
-        <Extracurricular />
-        <Contact />
+        <Internships />
+        <Work />
+        <Events />
+        <About />
       </main>
-      <Footer />
-    </PageWrapper>
+      <Contact />
+    </>
   )
 }
