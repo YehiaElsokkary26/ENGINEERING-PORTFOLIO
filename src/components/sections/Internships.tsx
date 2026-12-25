@@ -6,7 +6,7 @@ export default function Internships() {
   return (
     <Section
       id="internships"
-      number="04 · INTERNSHIPS"
+      tag="INTERNSHIPS"
       title="Internships"
       intro="Telecom, cybersecurity, electronics, media and banking."
       color="#ff9d94"

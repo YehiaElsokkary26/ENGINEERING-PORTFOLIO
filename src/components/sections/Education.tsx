@@ -1,11 +1,11 @@
 import { courses, schoolResults } from '@/data/content'
-import { Chips, Section } from '@/components/ui'
+import { Section } from '@/components/ui'
 
 export default function Education() {
   return (
     <Section
       id="education"
-      number="03 · EDUCATION"
+      tag="EDUCATION"
       title="Where I study"
       intro="Computer engineering in Cairo, after an IGCSE and A-Level school career."
       color="#7c93ff"
@@ -26,7 +26,9 @@ export default function Education() {
           The degree covers both software and hardware: programming and databases on one side, digital logic,
           circuits and signals on the other. My Jackaroo game comes from the object-oriented programming side of it.
         </p>
-        <Chips items={courses} />
+        <p className="muted">
+          <strong>Coursework:</strong> {courses.join(', ')}.
+        </p>
       </article>
 
       <article className="card school rise">

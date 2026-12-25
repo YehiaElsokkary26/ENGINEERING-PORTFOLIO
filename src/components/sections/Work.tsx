@@ -1,11 +1,11 @@
 import { klean, pictures, roofMesh } from '@/data/content'
-import { Chips, Photo, Section } from '@/components/ui'
+import { Chips, ExternalLink, Photo, Section } from '@/components/ui'
 
 export default function Work() {
   return (
     <Section
       id="work"
-      number="05 · WORK"
+      tag="WORK"
       title="Work"
       intro="A creative space I co-founded and a brand I shoot for."
       color="#ffb27a"
@@ -26,9 +26,9 @@ export default function Work() {
           <p className="muted">{roofMesh.text}</p>
           <Chips items={roofMesh.tags} />
           <div className="actions">
-            <a className="button button-warm" href={roofMesh.instagram} target="_blank" rel="noopener noreferrer">
+            <ExternalLink className="button button-warm" href={roofMesh.instagram}>
               @shoofelroof on Instagram
-            </a>
+            </ExternalLink>
           </div>
         </div>
       </article>

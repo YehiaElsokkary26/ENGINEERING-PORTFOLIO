@@ -8,20 +8,13 @@ export const profile = {
   availability: 'Cairo · open to engineering internships',
   intro:
     'Co-founder of Nazamly. I build web apps, embedded hardware and databases, and I have interned in cybersecurity and AI.',
-  photo: img('headshot.png'),
+  photo: img('headshot.webp'),
   aboutPhoto: img('about.webp'),
   email: 'yehia.elsokkary@gmail.com',
   github: 'https://github.com/YehiaElsokkary26',
   linkedin: 'https://www.linkedin.com/in/yehia-elsokkary-b785792b7/',
   instagram: 'https://www.instagram.com/yehia.elsokkaryy/',
 }
-
-export const stats = [
-  { value: '4th', label: 'year, Computer Engineering' },
-  { value: '10', label: 'engineering projects' },
-  { value: '5', label: 'internships' },
-  { value: '2', label: 'ventures co-founded' },
-]
 
 /* ---------------- projects ---------------- */
 
@@ -35,14 +28,14 @@ export interface Picture {
 }
 
 export const pictures = {
-  nazamly: { src: img('nazamly.jpg'), alt: 'Nazamly landing page', position: 'center top' },
-  classroyale: { src: img('classroyale.jpg'), alt: 'ClassRoyale weekly timetable', position: 'center top' },
-  tomasulo: { src: img('tomasulo.png'), alt: 'Tomasulo Lab processor simulator', position: 'center top' },
-  klaket: { src: img('klaket.jpg'), alt: 'Klaket welcome screen' },
-  folio: { src: img('special-folio.jpg'), alt: 'Special Folio student dashboard', position: 'center top', zoom: 1.084 },
-  clubify: { src: img('clubify.jpg'), alt: 'Clubify student hub home screen' },
-  creativeSite: { src: img('film-site.jpg'), alt: 'My creative portfolio website' },
-  roof: { src: img('roof-space.png'), alt: 'Inside Roof Mesh Ma3roof' },
+  nazamly: { src: img('nazamly.webp'), alt: 'Nazamly landing page', position: 'center top' },
+  classroyale: { src: img('classroyale.webp'), alt: 'ClassRoyale weekly timetable', position: 'center top' },
+  tomasulo: { src: img('tomasulo.webp'), alt: 'Tomasulo Lab processor simulator', position: 'center top' },
+  klaket: { src: img('klaket.webp'), alt: 'Klaket welcome screen' },
+  folio: { src: img('special-folio.webp'), alt: 'Special Folio student dashboard', position: 'center top', zoom: 1.084 },
+  clubify: { src: img('clubify.webp'), alt: 'Clubify student hub home screen' },
+  creativeSite: { src: img('film-site.webp'), alt: 'My creative portfolio website' },
+  roof: { src: img('roof-space.webp'), alt: 'Inside Roof Mesh Ma3roof' },
 } satisfies Record<string, Picture>
 
 export const featured = {
@@ -53,7 +46,7 @@ export const featured = {
     'A scheduling app I co-founded: an AI chatbot helps write your schedule, it finds free gaps, and shared rooms show when friends are all free.',
   hard: 'Handling teamwork, live data and secure access without making the app complicated.',
   how: 'A REST API with JWT sign-in and role-based access, a responsive React front end and Supabase for data.',
-  tech: ['React', 'Node.js', 'Express', 'Supabase', 'JWT', 'Tailwind'],
+  tech: ['React', 'Node.js', 'Express', 'Supabase'],
   live: 'https://nazamly-final.vercel.app/',
 }
 
@@ -63,9 +56,9 @@ export const hardware = {
   summary:
     'Tilt the glove and the car drives. When a laptop camera sees the marker on the car lined up, the treasure box opens.',
   how: 'Three RP2040 boards running FreeRTOS: a motion sensor on the glove, four motors on the car and a servo lid on the box, talking over Wi-Fi. OpenCV reads the marker.',
-  tech: ['C', 'FreeRTOS', 'Raspberry Pi Pico W', 'Wi-Fi / UDP', 'OpenCV', 'Stateflow'],
-  glove: { src: img('glove.jpg'), alt: 'The sensor glove with a microcontroller on a breadboard' },
-  car: { src: img('car.jpg'), alt: 'The four-wheel car with its breadboard and camera marker' },
+  tech: ['C', 'FreeRTOS', 'Raspberry Pi Pico W', 'OpenCV'],
+  glove: { src: img('glove.webp'), alt: 'The sensor glove with a microcontroller on a breadboard' },
+  car: { src: img('car.webp'), alt: 'The four-wheel car with its breadboard and camera marker' },
 }
 
 export interface Project {
@@ -216,7 +209,7 @@ export const internships: Internship[] = [
     role: 'Cyber Security and AI Intern',
     text: 'Hands-on work in vulnerability assessment, network security and threat analysis, including AI-powered threat detection. Prepared security log data with Pandas and NumPy.',
     tags: ['Cybersecurity', 'AI', 'Pandas', 'NumPy'],
-    photo: { src: img('cyshield.jpg'), alt: 'Yehia sitting by the CyShield sign, holding a certificate', position: '70% 45%' },
+    photo: { src: img('cyshield.webp'), alt: 'Yehia sitting by the CyShield sign, holding a certificate', position: '70% 45%' },
   },
   {
     mark: 'EA',
@@ -227,7 +220,7 @@ export const internships: Internship[] = [
     role: 'Summer Internship Trainee',
     text: "Joined the Digital Marketing team at one of Egypt's largest electronics companies: social media and campaigns, plus SEO, content creation, graphic design and strategy.",
     tags: ['Digital marketing', 'SEO', 'Content'],
-    photo: { src: img('elaraby.jpg'), alt: 'Yehia holding a certificate in front of the ELARABY sign', position: 'center 55%' },
+    photo: { src: img('elaraby.webp'), alt: 'Yehia holding a certificate in front of the ELARABY sign', position: 'center 55%' },
   },
   {
     mark: 'FQ',
@@ -254,7 +247,7 @@ export const internships: Internship[] = [
 export const roofMesh = {
   label: 'Co-founder · since Jul 2025',
   title: 'Roof Mesh Ma3roof',
-  logo: img('roof-logo.png'),
+  logo: img('roof-logo.webp'),
   summary: 'A creative space: a rooftop, open for filming, that I co-host.',
   text: 'I co-founded it from scratch. I find clients, negotiate contracts, produce campaigns and shaped its visual identity and creative direction.',
   tags: ['Co-founder', 'Client relations', 'Creative direction', 'Production'],
@@ -266,7 +259,7 @@ export const klean = {
   title: 'KLEAN Corp',
   role: 'Lead Photographer and Content Creator',
   text: "The only visual content lead: I plan, shoot and edit the photo and video for the brand's campaigns and social media.",
-  picture: { src: img('klean.jpg'), alt: 'A campaign still I shot: a smiling model by the sea' },
+  picture: { src: img('klean.webp'), alt: 'A campaign still I shot: a smiling model by the sea' },
 }
 
 /* ---------------- events ---------------- */
@@ -276,13 +269,12 @@ export const outOfFrame = {
   title: 'Out of Frame Screening',
   summary: 'A screening we built from nothing and ran ourselves, from the film on screen to the food.',
   handled: 'Media coverage, music and performances, film and logistics, ushers registering guests, lighting changes and food.',
-  tags: ['Media coverage', 'Music and performances', 'Film', 'Logistics', 'Guest registration', 'Lighting', 'Catering'],
   /** add up to four photos here and they appear beside the text */
   photos: [] as Picture[],
 }
 
 export const summitBanner = {
-  picture: { src: img('forbes.jpg'), alt: 'Yehia in front of the Forbes Middle East 30 Under 30 sign' },
+  picture: { src: img('forbes.webp'), alt: 'Yehia in front of the Forbes Middle East 30 Under 30 sign' },
   caption: 'At the Forbes Middle East 30 Under 30 Summit',
 }
 
@@ -298,49 +290,49 @@ export const events: EventEntry[] = [
     title: 'Sync Summit',
     meta: 'Oct 2025 · Operations and stage',
     text: 'Worked behind the scenes with the operations and stage teams to bring the event to life.',
-    photo: { src: img('sync-2025.jpg'), alt: 'The Sync Summit crew together on stage', position: 'center 68%' },
+    photo: { src: img('sync-2025.webp'), alt: 'The Sync Summit crew together on stage', position: 'center 68%' },
   },
   {
     title: 'RiseUp Summit',
     meta: '2025 · Startups exhibition',
     text: 'Helped coordinate setup, guided startups to their booths and kept the exhibition area running, at the Grand Egyptian Museum.',
-    photo: { src: img('riseup.jpg'), alt: 'The RiseUp volunteer team in yellow vests' },
+    photo: { src: img('riseup.webp'), alt: 'The RiseUp volunteer team in yellow vests' },
   },
   {
     title: 'AI Summit by RiseUp',
     meta: '2025 · Partners team',
     text: "Volunteered with the partners' team, solving problems on the spot and meeting people from across the field.",
-    photo: { src: img('ai-summit.jpg'), alt: 'Yehia sitting on the yellow RiseUp letters' },
+    photo: { src: img('ai-summit.webp'), alt: 'Yehia sitting on the yellow RiseUp letters' },
   },
   {
     title: 'SYNC Summit',
     meta: '2024 · Crisis management',
     text: 'Operations team: kept my area running smoothly, handled logistics and stepped in wherever help was needed.',
-    photo: { src: img('sync-2024.jpg'), alt: 'The SYNC Summit team under a lit archway', position: 'left center' },
+    photo: { src: img('sync-2024.webp'), alt: 'The SYNC Summit team under a lit archway', position: 'left center' },
   },
   {
     title: 'CMIS MUN',
     meta: 'Media head',
     text: 'Led the media team for the Model United Nations conference.',
-    photo: { src: img('mun.jpg'), alt: 'The CMIS MUN media team with certificates' },
+    photo: { src: img('mun.webp'), alt: 'The CMIS MUN media team with certificates' },
   },
   {
     title: 'AYB "Packing 25"',
     meta: '2025 · Marketing team leader',
     text: 'Led the marketing team for the Packing 25 campaign.',
-    photo: { src: img('packing.jpg'), alt: 'Packing 25 team leader card for Yehia', position: 'center 35%' },
+    photo: { src: img('packing.webp'), alt: 'Packing 25 team leader card for Yehia', position: 'center 35%' },
   },
   {
     title: 'IEEE GUC',
     meta: 'Past role · Sep 2025 – Mar 2026',
     text: 'As Marketing and Media Head I led campaigns, content, the team and coverage of events.',
-    photo: { src: img('ieee.jpg'), alt: 'Yehia holding a camera at night', position: 'center 38%' },
+    photo: { src: img('ieee.webp'), alt: 'Yehia holding a camera at night', position: 'center 38%' },
   },
   {
     title: 'GUC Fun Day',
     meta: 'GUC · Volunteer',
     text: 'Helped run the university fun day.',
-    photo: { src: img('funday.jpg'), alt: 'Yehia and two teammates with a mascot at GUC Fun Day', position: 'center 62%' },
+    photo: { src: img('funday.webp'), alt: 'Yehia and two teammates with a mascot at GUC Fun Day', position: 'center 62%' },
   },
   {
     title: 'Giving back',
@@ -366,4 +358,14 @@ export const involvement = [
       ["World Scholar's Cup", '2021, judge and attendee'],
     ],
   },
+]
+
+/* ---------------- headline numbers ---------------- */
+
+export const stats = [
+  { value: '4th', label: 'year, Computer Engineering' },
+  // the featured app and the hardware build sit outside the `projects` list
+  { value: String(projects.length + 2), label: 'engineering projects' },
+  { value: String(internships.length), label: 'internships' },
+  { value: '2', label: 'ventures co-founded' },
 ]

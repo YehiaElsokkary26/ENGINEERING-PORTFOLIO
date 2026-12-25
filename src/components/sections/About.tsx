@@ -7,7 +7,7 @@ export default function About() {
       <div className="wrap">
         <img src={profile.aboutPhoto} alt="Yehia at a café table, smiling" loading="lazy" />
         <div>
-          <p className="label">07 · ABOUT ME</p>
+          <p className="label counted">ABOUT ME</p>
           <h2>Engineer first, and curious about the rest.</h2>
           <p className="lead">
             I like taking an idea from a blank file to something people can open and use. Running events and teams

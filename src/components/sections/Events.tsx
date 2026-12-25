@@ -1,11 +1,11 @@
 import { events, involvement, outOfFrame, summitBanner } from '@/data/content'
-import { Block, Chips, Photo, Section } from '@/components/ui'
+import { Block, Photo, Section } from '@/components/ui'
 
 export default function Events() {
   return (
     <Section
       id="events"
-      number="06 · EVENTS AND LEADERSHIP"
+      tag="EVENTS AND LEADERSHIP"
       title="Events and leadership"
       intro="Teams I led, societies I joined and events I helped run."
       color="#4fe0b5"
@@ -16,7 +16,6 @@ export default function Events() {
           <h3>{outOfFrame.title}</h3>
           <p className="lead">{outOfFrame.summary}</p>
           <Block title="What we handled">{outOfFrame.handled}</Block>
-          <Chips items={outOfFrame.tags} />
         </div>
         {outOfFrame.photos.length > 0 && (
           <div className="screening-photos">
@@ -34,7 +33,7 @@ export default function Events() {
 
       <div className="event-grid">
         {events.map((event) => (
-          <article key={event.title} className="event lift rise">
+          <article key={event.title} className="event rise">
             {event.photo && (
               <div className="event-photo">
                 <Photo picture={event.photo} />
@@ -51,7 +50,7 @@ export default function Events() {
 
       <div className="grid-2 grid-tight">
         {involvement.map(({ title, rows }) => (
-          <div key={title} className="list lift rise">
+          <div key={title} className="list rise">
             <h3>{title}</h3>
             {rows.map(([name, detail]) => (
               <div key={name}>

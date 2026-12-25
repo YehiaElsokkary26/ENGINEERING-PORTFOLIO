@@ -37,6 +37,16 @@ export function Shot({ picture, className = '' }: { picture: Picture; className?
   )
 }
 
+/** A link that leaves the site, and says so to screen readers. */
+export function ExternalLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
+  return (
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  )
+}
+
 export function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="block">
@@ -48,14 +58,14 @@ export function Block({ title, children }: { title: string; children: ReactNode 
 
 export function Section({
   id,
-  number,
+  tag,
   title,
   intro,
   color,
   children,
 }: {
   id: string
-  number: string
+  tag: string
   title: string
   intro: string
   color: string
@@ -65,7 +75,7 @@ export function Section({
     <section id={id} className={`section section-${id}`} style={accent(color)}>
       <div className="wrap">
         <header className="section-head rise">
-          <p className="label">{number}</p>
+          <p className="label counted">{tag}</p>
           <h2>{title}</h2>
           <p>{intro}</p>
         </header>

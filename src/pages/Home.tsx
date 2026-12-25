@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Nav from '@/components/Nav'
+import Controls from '@/components/Controls'
 import Hero from '@/components/sections/Hero'
 import Projects from '@/components/sections/Projects'
 import Skills from '@/components/sections/Skills'
@@ -19,8 +20,11 @@ export default function Home() {
 
   return (
     <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <Projects />
         <Skills />
@@ -31,6 +35,7 @@ export default function Home() {
         <About />
       </main>
       <Contact />
+      <Controls />
     </>
   )
 }

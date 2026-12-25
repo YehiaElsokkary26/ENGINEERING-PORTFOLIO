@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated and local-only files
+*.tsbuildinfo
+.claude/settings.local.json

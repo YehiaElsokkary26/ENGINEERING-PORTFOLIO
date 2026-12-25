@@ -1,13 +1,13 @@
 import { featured, hardware, projects } from '@/data/content'
 import type { Project } from '@/data/content'
 import { accent } from '@/components/accent'
-import { Block, Chips, Photo, Section, Shot } from '@/components/ui'
+import { Block, Chips, ExternalLink, Photo, Section, Shot } from '@/components/ui'
 import { HrArt, JackarooArt } from '@/components/Art'
 
 function ProjectCard({ project }: { project: Project }) {
   const { title, when, color, what, didLabel = 'What I did', did, tech, picture, art, link } = project
   return (
-    <article className="card project lift rise" style={accent(color)}>
+    <article className="card project rise" style={accent(color)}>
       {picture && <Shot picture={picture} />}
       {art === 'jackaroo' && <JackarooArt />}
       {art === 'hr' && <HrArt />}
@@ -20,9 +20,10 @@ function ProjectCard({ project }: { project: Project }) {
         <Block title={didLabel}>{did}</Block>
         <Chips items={tech} />
         {link && (
-          <a className="text-link" href={link.href} target="_blank" rel="noopener noreferrer">
-            {link.label} →
-          </a>
+          <ExternalLink className="text-link" href={link.href}>
+            {link.label}
+            <span className="sr-only"> for {title}</span> →
+          </ExternalLink>
         )}
       </div>
     </article>
@@ -33,7 +34,7 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      number="01 · PROJECTS"
+      tag="PROJECTS"
       title="Things I've built"
       intro="Web apps, hardware, a processor simulator, a game and databases, from university work and my own ideas."
       color="#7c93ff"
@@ -48,9 +49,9 @@ export default function Projects() {
           <Block title="How I built it">{featured.how}</Block>
           <Chips items={featured.tech} />
           <div className="actions">
-            <a className="button button-light" href={featured.live} target="_blank" rel="noopener noreferrer">
+            <ExternalLink className="button button-light" href={featured.live}>
               Open the app
-            </a>
+            </ExternalLink>
           </div>
         </div>
       </article>
